@@ -21,6 +21,6 @@ public class Palm extends Växt {
 
     @Override
     public double vätskeBehov() {
-        return super.getHöjd()* VÄTSKE_BEHOV;
+        return super.getHöjd() * VÄTSKE_BEHOV;
     }
 }

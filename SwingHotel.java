@@ -2,6 +2,7 @@ package inlupp1;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Locale;
 
 public class SwingHotel {
     private final Hotell hotell;
@@ -13,6 +14,8 @@ public class SwingHotel {
     }
 
     public void startGUI() {
+        Locale.setDefault(Locale.forLanguageTag("sv-SE"));
+
         frame = new JFrame("Hotell " + hotell.getHotellNamn());
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(500, 400);
@@ -30,6 +33,7 @@ public class SwingHotel {
         JButton checkInBtn = new JButton("Checka in växt");
         JButton checkOutBtn = new JButton("Checka ut växt");
 
+        // alla knappar
         buttonPanel.add(showPlantsBtn);
         buttonPanel.add(waterBtn);
         buttonPanel.add(checkInBtn);
@@ -38,6 +42,7 @@ public class SwingHotel {
         frame.add(scrollPane, BorderLayout.CENTER);
         frame.add(buttonPanel, BorderLayout.SOUTH);
 
+        // uppdatera textarean
         showPlantsBtn.addActionListener(_ -> updateText(hotell.toString()));
 
         waterBtn.addActionListener(_ -> {
@@ -47,6 +52,7 @@ public class SwingHotel {
 
         checkInBtn.addActionListener(_ -> checkInDialog());
 
+        // checka ut knapp
         checkOutBtn.addActionListener(_ -> {
             String name = JOptionPane.showInputDialog(frame, "Namn på växt att checka ut:");
             if (name != null && !name.trim().isEmpty()) updateText(hotell.checkaUtVäxt(name));
@@ -59,6 +65,7 @@ public class SwingHotel {
         textArea.setText("%s\n\n%s".formatted(message, hotell.toString()));
     }
 
+    // fönster för att checka in växt
     private void checkInDialog() {
         String name = JOptionPane.showInputDialog(frame, "Namn på ny växt:");
         if (name == null || name.trim().isEmpty()) return;

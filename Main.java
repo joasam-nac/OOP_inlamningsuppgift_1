@@ -1,7 +1,7 @@
 package inlupp1;
 
 public class Main {
-    public static void main(String[] args) {
+    static void main() {
         Hotell g = new Hotell("Greenest");
         g.checkaInVäxt(new Palm("Laura", 5));
         g.checkaInVäxt(new Kaktus("Igge", 0.02));

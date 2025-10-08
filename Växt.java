@@ -6,7 +6,7 @@ public abstract class Växt implements VäxtInterface{
 
     public Växt(String namn, double höjd) {
         this.namn = namn;
-        this.höjd = höjd > 0 ? höjd : 0; // minst 0
+        this.höjd = höjd > 0 ? höjd : 0;
     }
 
     @Override
@@ -30,12 +30,15 @@ public abstract class Växt implements VäxtInterface{
 
     @Override
     public String toString() {
-        String text = getTypNamn() + " " + namn + ", ";
+        StringBuilder text = new StringBuilder();
+        text.append(getTypNamn()).append(" ").append(namn).append(", ");
+
         if (höjd < 0.5) {
-            text += (int)(höjd * 1000) + " cm hög";
+            text.append((int) (höjd * 1000)).append(" cm hög");
         } else {
-            text += String.format("%.1f", höjd) + " meter hög";
+            text.append(String.format("%.1f", höjd)).append(" meter hög");
         }
-        return text;
+
+        return text.toString();
     }
 }

@@ -13,24 +13,46 @@ public class Hotell {
     }
 
     public String checkaInVäxt(Växt nyVäxt) {
-        if (växter.contains(nyVäxt)) return nyVäxt.getNamn() + " är redan incheckad på hotellet!";
-        växter.add(nyVäxt);
-        return nyVäxt.getNamn() + " har checkat in.";
+        StringBuilder text = new StringBuilder(nyVäxt.getNamn());
+
+        if (växter.contains(nyVäxt)) {
+            text.append(" är redan incheckad på hotellet!");
+        } else {
+            växter.add(nyVäxt);
+            text.append(" har checkat in.");
+        }
+
+        return text.toString();
     }
 
     public String checkaUtVäxt(String namn) {
         Växt v = hittaVäxt(namn);
-        if (v == null) return namn + " finns inte hos hotellet!";
-        växter.remove(v);
-        return v.getNamn() + " har checkat ut.";
+        StringBuilder text = new StringBuilder(namn);
+
+        if (v == null) {
+            text.append(" finns inte hos hotellet!");
+        } else {
+            växter.remove(v);
+            text.append(" har checkat ut.");
+        }
+
+        return text.toString();
     }
 
     public String hurVäxtSkaVattnas(String växtNamn) {
-        String result;
         Växt v = hittaVäxt(växtNamn);
-        if (v == null) result = växtNamn + " finns inte på hotellet!";
-        else result = v.getNamn() + " behöver " + v.vätskeBehov() + " Liter " + v.getVätska().toString();
-        return result;
+        StringBuilder text = new StringBuilder(växtNamn);
+
+        if (v == null) {
+            text.append(" finns inte på hotellet!");
+        } else {
+            text.append(" behöver ")
+                    .append(v.vätskeBehov())
+                    .append(" Liter ")
+                    .append(v.getVätska().toString());
+        }
+
+        return text.toString();
     }
 
     private Växt hittaVäxt(String namn) {

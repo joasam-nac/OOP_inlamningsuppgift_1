@@ -23,6 +23,6 @@ public class KöttätandeVäxt extends Växt {
 
     @Override
     public double vätskeBehov() {
-        return VÄTSKE_BAS_NIVÅ + (VÄTSKE_BEHOV *getHöjd());
+        return VÄTSKE_BAS_NIVÅ + (VÄTSKE_BEHOV * getHöjd());
     }
 }
