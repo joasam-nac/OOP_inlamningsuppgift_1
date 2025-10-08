@@ -13,32 +13,28 @@ public class Hotell {
     }
 
     public String checkaInVäxt(Växt nyVäxt) {
-        if (växter.contains(nyVäxt)) {
-            return nyVäxt.getNamn() + " är redan incheckad på hotellet!";
-        }
+        if (växter.contains(nyVäxt)) return nyVäxt.getNamn() + " är redan incheckad på hotellet!";
         växter.add(nyVäxt);
         return nyVäxt.getNamn() + " har checkat in.";
     }
 
     public String checkaUtVäxt(String namn) {
         Växt v = hittaVäxt(namn);
-        if (v == null) {
-            return namn + " finns inte hos hotellet!";
-        }
+        if (v == null) return namn + " finns inte hos hotellet!";
         växter.remove(v);
         return v.getNamn() + " har checkat ut.";
     }
 
     public String hurVäxtSkaVattnas(String växtNamn) {
+        String result;
         Växt v = hittaVäxt(växtNamn);
-        if (v == null) return växtNamn + " finns inte på hotellet!";
-        return v.getNamn() + " behöver " + v.vätskeBehov() + " Liter " + v.getVätska().toString();
+        if (v == null) result = växtNamn + " finns inte på hotellet!";
+        else result = v.getNamn() + " behöver " + v.vätskeBehov() + " Liter " + v.getVätska().toString();
+        return result;
     }
 
     private Växt hittaVäxt(String namn) {
-        for (Växt v : växter) {
-            if (namn.equalsIgnoreCase(v.getNamn())) return v;
-        }
+        for (Växt v : växter) if (namn.equalsIgnoreCase(v.getNamn())) return v;
         return null;
     }
 
@@ -54,9 +50,7 @@ public class Hotell {
     public String toString() {
         if (växter.isEmpty()) return "Inga växter är incheckade.";
         StringBuilder sb = new StringBuilder("Dessa växter bor på hotellet:\n\n");
-        for (Växt v : växter) {
-            sb.append(" * ").append(v.toString()).append("\n");
-        }
+        for (Växt v : växter) sb.append(" * ").append(v.toString()).append("\n");
         return sb.toString();
     }
 }

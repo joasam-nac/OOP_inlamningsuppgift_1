@@ -4,23 +4,23 @@ import javax.swing.*;
 import java.awt.*;
 
 public class SwingHotel {
-    private Hotell hotel;
+    private final Hotell hotell;
     private JFrame frame;
     private JTextArea textArea;
 
-    public SwingHotel(Hotell hotel) {
-        this.hotel = hotel;
+    public SwingHotel(Hotell hotell) {
+        this.hotell = hotell;
     }
 
     public void startGUI() {
-        frame = new JFrame("Hotell " + hotel.getHotellNamn());
+        frame = new JFrame("Hotell " + hotell.getHotellNamn());
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(500, 400);
         frame.setLayout(new BorderLayout());
 
         textArea = new JTextArea();
         textArea.setEditable(false);
-        textArea.setText(hotel.toString());
+        textArea.setText(hotell.toString());
         JScrollPane scrollPane = new JScrollPane(textArea);
 
         JPanel buttonPanel = new JPanel(new FlowLayout());
@@ -38,29 +38,25 @@ public class SwingHotel {
         frame.add(scrollPane, BorderLayout.CENTER);
         frame.add(buttonPanel, BorderLayout.SOUTH);
 
-        showPlantsBtn.addActionListener(e -> updateText(hotel.toString()));
+        showPlantsBtn.addActionListener(_ -> updateText(hotell.toString()));
 
-        waterBtn.addActionListener(e -> {
+        waterBtn.addActionListener(_ -> {
             String name = JOptionPane.showInputDialog(frame, "Ange växtens namn att vattna:");
-            if (name != null && !name.trim().isEmpty()) {
-                updateText(hotel.hurVäxtSkaVattnas(name));
-            }
+            if (name != null && !name.trim().isEmpty()) updateText(hotell.hurVäxtSkaVattnas(name));
         });
 
-        checkInBtn.addActionListener(e -> checkInDialog());
+        checkInBtn.addActionListener(_ -> checkInDialog());
 
-        checkOutBtn.addActionListener(e -> {
+        checkOutBtn.addActionListener(_ -> {
             String name = JOptionPane.showInputDialog(frame, "Namn på växt att checka ut:");
-            if (name != null && !name.trim().isEmpty()) {
-                updateText(hotel.checkaUtVäxt(name));
-            }
+            if (name != null && !name.trim().isEmpty()) updateText(hotell.checkaUtVäxt(name));
         });
 
         frame.setVisible(true);
     }
 
     private void updateText(String message) {
-        textArea.setText(message + "\n\n" + hotel.toString());
+        textArea.setText("%s\n\n%s".formatted(message, hotell.toString()));
     }
 
     private void checkInDialog() {
@@ -91,9 +87,7 @@ public class SwingHotel {
                 default -> null;
             };
 
-            if (nyVäxt != null) {
-                updateText(hotel.checkaInVäxt(nyVäxt));
-            }
+            if (nyVäxt != null) updateText(hotell.checkaInVäxt(nyVäxt));
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(frame, "Ogiltigt nummer för längd/höjd!");
         }

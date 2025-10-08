@@ -6,7 +6,7 @@ public abstract class Växt implements VäxtInterface{
 
     public Växt(String namn, double höjd) {
         this.namn = namn;
-        this.höjd = höjd;
+        this.höjd = höjd > 0 ? höjd : 0; // minst 0
     }
 
     @Override
